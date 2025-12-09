@@ -1,0 +1,40 @@
+<mat-toolbar color="primary" class="navbar">
+  <div class="toolbar-content">
+    <div class="logo" routerLink="/dashboard">
+      <mat-icon>task_alt</mat-icon>
+      <span>Task Manager</span>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="nav-links" *ngIf="authService.isLoggedIn()">
+      <button mat-button routerLink="/dashboard" routerLinkActive="active">
+        <mat-icon>dashboard</mat-icon>
+        Dashboard
+      </button>
+      <button mat-button routerLink="/tasks" routerLinkActive="active">
+        <mat-icon>list</mat-icon>
+        Tâches
+      </button>
+    </div>
+
+    <div class="user-menu" *ngIf="authService.isLoggedIn()">
+      <button mat-button [matMenuTriggerFor]="menu" class="user-button">
+        <mat-icon>account_circle</mat-icon>
+        <span>{{ currentUser?.username }}</span>
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+      <mat-menu #menu="matMenu">
+        <div class="user-info">
+          <div class="user-name">{{ currentUser?.username }}</div>
+          <div class="user-email">{{ currentUser?.email }}</div>
+        </div>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Déconnexion</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</mat-toolbar>
